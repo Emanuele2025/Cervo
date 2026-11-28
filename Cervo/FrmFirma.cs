@@ -203,7 +203,9 @@ namespace Cervo
             {
                 string filePath = "input.xml"; // Il percorso del file XML da firmare
                 string outputFilePath = "signed_output.xml"; // Il percorso in cui salvare il file XML firmato
-
+                string nomeFileXMlFirmato = Path.GetFileNameWithoutExtension(TxtPercorsoNomeFileXML.Text.Trim());
+                nomeFileXMlFirmato += "_Firmato.xml";
+                nomeFileXMlFirmato = Path.Combine(Path.GetDirectoryName(TxtPercorsoNomeFileXML.Text.Trim()), nomeFileXMlFirmato);
                 // Carica un certificato dal Personal Store (modifica questo codice per caricare il certificato secondo le tue esigenze)
                 //X509Store store = new X509Store(StoreLocation.CurrentUser);
                 //store.Open(OpenFlags.ReadOnly);
@@ -211,7 +213,7 @@ namespace Cervo
                 //X509Certificate2 cert = certs[0];
                 //store.Close();
                 var cert = ((CertificateItem)CmbCertificati.SelectedItem).Certificate;
-                SignXmlFile(filePath, outputFilePath, cert);
+                SignXmlFile(TxtPercorsoNomeFileXML.Text.Trim(), nomeFileXMlFirmato, cert);
             }
             catch (Exception ex)
             {
@@ -309,8 +311,18 @@ namespace Cervo
             doc.Save(outputFile);
         }
 
+        private void BtnFirmaSmartCard_Click(object sender, EventArgs e)
+        {
+            try
+            {
 
+            }
+            catch (Exception)
+            {
 
+                throw;
+            }
+        }
     }
 
 

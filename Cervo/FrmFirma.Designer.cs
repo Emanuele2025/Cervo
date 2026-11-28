@@ -42,6 +42,7 @@
             BtnTrovaFileXML = new Button();
             BtnFirmaXML = new Button();
             BtnFirmaXML2 = new Button();
+            BtnFirmaSmartCard = new Button();
             SuspendLayout();
             // 
             // label1
@@ -182,11 +183,22 @@
             BtnFirmaXML2.UseVisualStyleBackColor = true;
             BtnFirmaXML2.Click += BtnFirmaXML2_Click;
             // 
+            // BtnFirmaSmartCard
+            // 
+            BtnFirmaSmartCard.Location = new Point(12, 320);
+            BtnFirmaSmartCard.Name = "BtnFirmaSmartCard";
+            BtnFirmaSmartCard.Size = new Size(199, 23);
+            BtnFirmaSmartCard.TabIndex = 24;
+            BtnFirmaSmartCard.Text = "Firma Smart Card";
+            BtnFirmaSmartCard.UseVisualStyleBackColor = true;
+            BtnFirmaSmartCard.Click += BtnFirmaSmartCard_Click;
+            // 
             // FrmFirma
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(828, 450);
+            Controls.Add(BtnFirmaSmartCard);
             Controls.Add(BtnFirmaXML2);
             Controls.Add(BtnFirmaXML);
             Controls.Add(label4);
@@ -228,5 +240,6 @@
         private Button BtnTrovaFileXML;
         private Button BtnFirmaXML;
         private Button BtnFirmaXML2;
+        private Button BtnFirmaSmartCard;
     }
 }
