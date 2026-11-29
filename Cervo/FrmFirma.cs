@@ -262,10 +262,15 @@ namespace Cervo
             XmlElement xmlDigitalSignature = signedXml.GetXml();
 
             // Aggiungi la firma al documento XML
-            document.DocumentElement.AppendChild(document.ImportNode(xmlDigitalSignature, true));
+            if (document.DocumentElement != null)
+            {
+                document.DocumentElement.AppendChild(document.ImportNode(xmlDigitalSignature, true));
 
-            // Salva il documento firmato
-            document.Save(outputFilePath);
+                // Salva il documento firmato
+                document.Save(outputFilePath);
+
+            }
+                
 
             Console.WriteLine("XML signed and saved at: " + outputFilePath);
         }
@@ -306,15 +311,56 @@ namespace Cervo
 
             // Aggiunge l'elemento XML della firma al documento
             XmlElement xmlDigitalSignature = signedXml.GetXml();
-            doc.DocumentElement.AppendChild(doc.ImportNode(xmlDigitalSignature, true));
+            if (doc.DocumentElement != null)
+            {
+                doc.DocumentElement.AppendChild(doc.ImportNode(xmlDigitalSignature, true));
 
-            doc.Save(outputFile);
+                doc.Save(outputFile);
+
+            }
+                
         }
 
         private void BtnFirmaSmartCard_Click(object sender, EventArgs e)
         {
             try
             {
+                var certs = RilevaCertificatiSmartCard();
+                X509Certificate2 cert = certs[0]; // Prendi il primo
+                if (cert == null)
+                {
+                    MessageBox.Show("Seleziona prima il certificato");
+                    return;
+                }
+
+                 
+
+                // Info certificato
+                string nome = cert.GetNameInfo(X509NameType.SimpleName, false);
+                MessageBox.Show($"Firmo come: {nome}\nScade: {cert.NotAfter:dd/MM/yyyy}");
+
+                // Scegli file da firmare
+                using OpenFileDialog ofd = new OpenFileDialog();
+                if (ofd.ShowDialog() != DialogResult.OK) return;
+                // 1. Leggi file
+                byte[] data = File.ReadAllBytes(ofd.FileName);
+                ContentInfo content = new ContentInfo(data);
+                SignedCms cms = new SignedCms(content, detached: false);
+
+                // 2. Prepara firmatario
+                CmsSigner signer = new CmsSigner(cert);
+                signer.IncludeOption = X509IncludeOption.EndCertOnly;
+                signer.SignedAttributes.Add(new Pkcs9SigningTime(DateTime.Now));
+
+                // 3. QUI WINDOWS CHIEDE IL PIN
+                // Appare la finestrella "Inserisci PIN SmartCard"
+                // Non devi scrivere codice per il PIN
+                cms.ComputeSignature(signer);
+
+                // 4. Salva .p7m
+                string output = ofd.FileName + ".p7m";
+                File.WriteAllBytes(output, cms.Encode());
+                MessageBox.Show($"Firmato OK!\n{output}");
 
             }
             catch (Exception ex)
@@ -322,6 +368,42 @@ namespace Cervo
                 Utility.MessaggioErrore(Utility.Errore + ex.Message);
             }
         }
+
+
+        public List<X509Certificate2> RilevaCertificatiSmartCard()
+        {
+            var lista = new List<X509Certificate2>();
+            X509Store store = new X509Store(StoreName.My, StoreLocation.CurrentUser);
+            store.Open(OpenFlags.ReadOnly);
+
+            foreach (var cert in store.Certificates)
+            {
+                // Solo quelli con chiave privata = su SmartCard / Token
+                // E solo quelli per firma digitale
+                bool isFirma = false;
+                foreach (var ext in cert.Extensions)
+                {
+                    if (ext is X509KeyUsageExtension keyUsage)
+                    {
+                        if ((keyUsage.KeyUsages & X509KeyUsageFlags.DigitalSignature) != 0)
+                            isFirma = true;
+                    }
+                }
+
+                if (cert.HasPrivateKey && isFirma)
+                {
+                    // Escludi quelli scaduti
+                    if (cert.NotAfter > DateTime.Now)
+                        lista.Add(cert);
+                }
+            }
+            store.Close();
+            return lista;
+        }
+
+
+
+
     }
 
 
