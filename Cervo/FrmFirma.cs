@@ -283,7 +283,7 @@ namespace Cervo
                 nomeFileXMlFirmato += "_Firmato.xml";
                 nomeFileXMlFirmato = Path.Combine(Path.GetDirectoryName(TxtPercorsoNomeFileXML.Text.Trim()), nomeFileXMlFirmato);
                 var cert = ((CertificateItem)CmbCertificati.SelectedItem).Certificate;
-                SignXmlFile(TxtPercorsoNomeFileXML.Text.Trim(), nomeFileXMlFirmato, cert);
+                SignXmlFile2(TxtPercorsoNomeFileXML.Text.Trim(), nomeFileXMlFirmato, cert);
             }
             catch (Exception ex)
             {
