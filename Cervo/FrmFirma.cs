@@ -201,19 +201,32 @@ namespace Cervo
         {
             try
             {
-                string filePath = "input.xml"; // Il percorso del file XML da firmare
-                string outputFilePath = "signed_output.xml"; // Il percorso in cui salvare il file XML firmato
+                if (TxtPercorsoNomeFileXML.Text.Trim() == "")
+                {
+                    Utility.MessaggioInfo("Selezionare un file XML");
+                    return;
+                }
+                //string filePath = "input.xml"; // Il percorso del file XML da firmare
+                //string outputFilePath = "signed_output.xml"; // Il percorso in cui salvare il file XML firmato
+                //string nomeFileXMlFirmato = Path.GetFileNameWithoutExtension(TxtPercorsoNomeFileXML.Text.Trim());
+                //nomeFileXMlFirmato += "_Firmato.xml";
+                //nomeFileXMlFirmato = Path.Combine(Path.GetDirectoryName(TxtPercorsoNomeFileXML.Text.Trim()), nomeFileXMlFirmato);
+                //// Carica un certificato dal Personal Store (modifica questo codice per caricare il certificato secondo le tue esigenze)
+                ////X509Store store = new X509Store(StoreLocation.CurrentUser);
+                ////store.Open(OpenFlags.ReadOnly);
+                ////X509Certificate2Collection certs = store.Certificates.Find(X509FindType.FindBySubjectName, "IlTuoNomeCertificato", false);
+                ////X509Certificate2 cert = certs[0];
+                ////store.Close();
+                //var cert = ((CertificateItem)CmbCertificati.SelectedItem).Certificate;
+                //SignXmlFile(TxtPercorsoNomeFileXML.Text.Trim(), nomeFileXMlFirmato, cert);
+
                 string nomeFileXMlFirmato = Path.GetFileNameWithoutExtension(TxtPercorsoNomeFileXML.Text.Trim());
                 nomeFileXMlFirmato += "_Firmato.xml";
                 nomeFileXMlFirmato = Path.Combine(Path.GetDirectoryName(TxtPercorsoNomeFileXML.Text.Trim()), nomeFileXMlFirmato);
-                // Carica un certificato dal Personal Store (modifica questo codice per caricare il certificato secondo le tue esigenze)
-                //X509Store store = new X509Store(StoreLocation.CurrentUser);
-                //store.Open(OpenFlags.ReadOnly);
-                //X509Certificate2Collection certs = store.Certificates.Find(X509FindType.FindBySubjectName, "IlTuoNomeCertificato", false);
-                //X509Certificate2 cert = certs[0];
-                //store.Close();
                 var cert = ((CertificateItem)CmbCertificati.SelectedItem).Certificate;
                 SignXmlFile(TxtPercorsoNomeFileXML.Text.Trim(), nomeFileXMlFirmato, cert);
+
+
             }
             catch (Exception ex)
             {
@@ -279,6 +292,12 @@ namespace Cervo
         {
             try
             {
+                if (TxtPercorsoNomeFileXML.Text.Trim() =="")
+                {
+                    Utility.MessaggioInfo("Selezionare un file XML");
+                    return;
+                }
+
                 string nomeFileXMlFirmato = Path.GetFileNameWithoutExtension(TxtPercorsoNomeFileXML.Text.Trim());
                 nomeFileXMlFirmato += "_Firmato.xml";
                 nomeFileXMlFirmato = Path.Combine(Path.GetDirectoryName(TxtPercorsoNomeFileXML.Text.Trim()), nomeFileXMlFirmato);
