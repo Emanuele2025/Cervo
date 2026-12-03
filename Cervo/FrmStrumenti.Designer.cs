@@ -66,6 +66,11 @@
             label2 = new Label();
             BtnChiudi = new Button();
             TltDescrizione = new ToolTip(components);
+            TbpVerificaCertificatoXML = new TabPage();
+            label7 = new Label();
+            BtnVerificaCertificatoXML = new Button();
+            TxtPercorsoNomeFileXML = new TextBox();
+            BtnTrovaFileXMLFirmato = new Button();
             TbcFunzionalita.SuspendLayout();
             TbpEstraiCertifcato.SuspendLayout();
             TbpVerificaCertificato.SuspendLayout();
@@ -74,6 +79,7 @@
             TbpEstraiFile.SuspendLayout();
             TbpVerificaFirma.SuspendLayout();
             TbpCertificato.SuspendLayout();
+            TbpVerificaCertificatoXML.SuspendLayout();
             SuspendLayout();
             // 
             // TbcFunzionalita
@@ -85,10 +91,11 @@
             TbcFunzionalita.Controls.Add(TbpEstraiFile);
             TbcFunzionalita.Controls.Add(TbpVerificaFirma);
             TbcFunzionalita.Controls.Add(TbpCertificato);
+            TbcFunzionalita.Controls.Add(TbpVerificaCertificatoXML);
             TbcFunzionalita.Location = new Point(0, 25);
             TbcFunzionalita.Name = "TbcFunzionalita";
             TbcFunzionalita.SelectedIndex = 0;
-            TbcFunzionalita.Size = new Size(800, 384);
+            TbcFunzionalita.Size = new Size(856, 384);
             TbcFunzionalita.TabIndex = 0;
             // 
             // TbpEstraiCertifcato
@@ -99,7 +106,7 @@
             TbpEstraiCertifcato.Controls.Add(BtnTrovaFileP7mCertificati);
             TbpEstraiCertifcato.Location = new Point(4, 24);
             TbpEstraiCertifcato.Name = "TbpEstraiCertifcato";
-            TbpEstraiCertifcato.Size = new Size(792, 356);
+            TbpEstraiCertifcato.Size = new Size(848, 356);
             TbpEstraiCertifcato.TabIndex = 4;
             TbpEstraiCertifcato.Text = "Estrai Certificato";
             TbpEstraiCertifcato.ToolTipText = "Estrae il primo certificato del file firmato digitale";
@@ -151,7 +158,7 @@
             TbpVerificaCertificato.Controls.Add(BtnTrovaFilePerVerifica);
             TbpVerificaCertificato.Location = new Point(4, 24);
             TbpVerificaCertificato.Name = "TbpVerificaCertificato";
-            TbpVerificaCertificato.Size = new Size(792, 356);
+            TbpVerificaCertificato.Size = new Size(848, 356);
             TbpVerificaCertificato.TabIndex = 5;
             TbpVerificaCertificato.Text = "Verifica Certificato";
             TbpVerificaCertificato.UseVisualStyleBackColor = true;
@@ -438,7 +445,7 @@
             label2.ForeColor = SystemColors.ControlLightLight;
             label2.Location = new Point(0, 0);
             label2.Name = "label2";
-            label2.Size = new Size(800, 22);
+            label2.Size = new Size(856, 22);
             label2.TabIndex = 9;
             label2.Text = "Cervo - Funzionalità per la gestione della firma digitale";
             label2.TextAlign = ContentAlignment.TopCenter;
@@ -448,7 +455,7 @@
             BtnChiudi.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             BtnChiudi.Image = Properties.Resources.Chiudi_uxwing;
             BtnChiudi.ImageAlign = ContentAlignment.MiddleLeft;
-            BtnChiudi.Location = new Point(713, 415);
+            BtnChiudi.Location = new Point(769, 415);
             BtnChiudi.Name = "BtnChiudi";
             BtnChiudi.Size = new Size(75, 23);
             BtnChiudi.TabIndex = 10;
@@ -457,11 +464,60 @@
             BtnChiudi.UseVisualStyleBackColor = true;
             BtnChiudi.Click += BtnChiudi_Click;
             // 
+            // TbpVerificaCertificatoXML
+            // 
+            TbpVerificaCertificatoXML.Controls.Add(label7);
+            TbpVerificaCertificatoXML.Controls.Add(BtnVerificaCertificatoXML);
+            TbpVerificaCertificatoXML.Controls.Add(TxtPercorsoNomeFileXML);
+            TbpVerificaCertificatoXML.Controls.Add(BtnTrovaFileXMLFirmato);
+            TbpVerificaCertificatoXML.Location = new Point(4, 24);
+            TbpVerificaCertificatoXML.Name = "TbpVerificaCertificatoXML";
+            TbpVerificaCertificatoXML.Size = new Size(848, 356);
+            TbpVerificaCertificatoXML.TabIndex = 7;
+            TbpVerificaCertificatoXML.Text = "Verifica Certificato XML";
+            TbpVerificaCertificatoXML.UseVisualStyleBackColor = true;
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Location = new Point(8, 11);
+            label7.Name = "label7";
+            label7.Size = new Size(142, 15);
+            label7.TabIndex = 18;
+            label7.Text = "Percorso e nome file XML";
+            // 
+            // BtnVerificaCertificatoXML
+            // 
+            BtnVerificaCertificatoXML.Location = new Point(8, 58);
+            BtnVerificaCertificatoXML.Name = "BtnVerificaCertificatoXML";
+            BtnVerificaCertificatoXML.Size = new Size(142, 23);
+            BtnVerificaCertificatoXML.TabIndex = 17;
+            BtnVerificaCertificatoXML.Text = "Verifica Certificato XML";
+            TltDescrizione.SetToolTip(BtnVerificaCertificatoXML, "Estrae il primo certificato del file firmato digitale");
+            BtnVerificaCertificatoXML.UseVisualStyleBackColor = true;
+            // 
+            // TxtPercorsoNomeFileXML
+            // 
+            TxtPercorsoNomeFileXML.Location = new Point(8, 29);
+            TxtPercorsoNomeFileXML.Name = "TxtPercorsoNomeFileXML";
+            TxtPercorsoNomeFileXML.ReadOnly = true;
+            TxtPercorsoNomeFileXML.Size = new Size(311, 23);
+            TxtPercorsoNomeFileXML.TabIndex = 16;
+            // 
+            // BtnTrovaFileXMLFirmato
+            // 
+            BtnTrovaFileXMLFirmato.Location = new Point(325, 29);
+            BtnTrovaFileXMLFirmato.Name = "BtnTrovaFileXMLFirmato";
+            BtnTrovaFileXMLFirmato.Size = new Size(31, 23);
+            BtnTrovaFileXMLFirmato.TabIndex = 15;
+            BtnTrovaFileXMLFirmato.Text = "...";
+            BtnTrovaFileXMLFirmato.UseVisualStyleBackColor = true;
+            // 
             // FrmStrumenti
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(856, 450);
             Controls.Add(BtnChiudi);
             Controls.Add(label2);
             Controls.Add(TbcFunzionalita);
@@ -483,6 +539,8 @@
             TbpVerificaFirma.PerformLayout();
             TbpCertificato.ResumeLayout(false);
             TbpCertificato.PerformLayout();
+            TbpVerificaCertificatoXML.ResumeLayout(false);
+            TbpVerificaCertificatoXML.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -525,5 +583,10 @@
         private DataGridView dtgCertificatiFilePdf;
         private ToolTip TltDescrizione;
         private Label label6;
+        private TabPage TbpVerificaCertificatoXML;
+        private Label label7;
+        private Button BtnVerificaCertificatoXML;
+        private TextBox TxtPercorsoNomeFileXML;
+        private Button BtnTrovaFileXMLFirmato;
     }
 }

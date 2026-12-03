@@ -201,10 +201,10 @@
             // 
             TbcFirme.Controls.Add(tbpFirmaP7m);
             TbcFirme.Controls.Add(TbpFirmaXML);
-            TbcFirme.Location = new Point(400, 76);
+            TbcFirme.Location = new Point(388, 68);
             TbcFirme.Name = "TbcFirme";
             TbcFirme.SelectedIndex = 0;
-            TbcFirme.Size = new Size(390, 211);
+            TbcFirme.Size = new Size(402, 219);
             TbcFirme.TabIndex = 25;
             // 
             // tbpFirmaP7m
@@ -212,7 +212,7 @@
             tbpFirmaP7m.Location = new Point(4, 24);
             tbpFirmaP7m.Name = "tbpFirmaP7m";
             tbpFirmaP7m.Padding = new Padding(3);
-            tbpFirmaP7m.Size = new Size(382, 183);
+            tbpFirmaP7m.Size = new Size(394, 191);
             tbpFirmaP7m.TabIndex = 0;
             tbpFirmaP7m.Text = "Firma formato p7m";
             tbpFirmaP7m.UseVisualStyleBackColor = true;

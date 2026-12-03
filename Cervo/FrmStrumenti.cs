@@ -387,7 +387,6 @@ namespace Cervo
             {
                 openFileDialog.Title = "Seleziona un file P7M";
                 openFileDialog.Filter = "File P7M (*.p7m)|*.p7m|Tutti i file (*.*)|*.*";
-
                 if (openFileDialog.ShowDialog() == DialogResult.OK)
                 {
                     TxtPercorsoNomeFileP7mPerCertificato.Text = openFileDialog.FileName;
