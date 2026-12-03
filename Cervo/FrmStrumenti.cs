@@ -7,9 +7,11 @@ using System.Drawing;
 using System.Security.Cryptography;
 using System.Security.Cryptography.Pkcs;
 using System.Security.Cryptography.X509Certificates;
+using System.Security.Cryptography.Xml;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
+using System.Xml;
 using static Cervo.Models.CertificateValidator;
 
 namespace Cervo
@@ -911,7 +913,68 @@ namespace Cervo
             }
         }
 
-       
+        private void BtnTrovaFileXMLFirmato_Click(object sender, EventArgs e)
+        {
+            using (OpenFileDialog openFileDialog = new OpenFileDialog())
+            {
+                openFileDialog.Title = "Seleziona un file XML";
+                openFileDialog.Filter = "File XML (*.XML)|*.xml";
+                if (openFileDialog.ShowDialog() == DialogResult.OK)
+                {
+                    TxtPercorsoNomeFileXML.Text = openFileDialog.FileName;
+                }
+            }
+        }
+
+        private void BtnVerificaCertificatoXML_Click(object sender, EventArgs e)
+        {
+            ReadSignature(TxtPercorsoNomeFileXML.Text.Trim());
+        }
+
+        public   void ReadSignature(string filePath)
+        {
+            XmlDocument doc = new XmlDocument();
+            doc.PreserveWhitespace = true; // importante, altrimenti la verifica fallisce
+            doc.Load(filePath);
+
+            // Trova l'elemento <Signature>
+            XmlNodeList signatureNodes = doc.GetElementsByTagName("Signature", SignedXml.XmlDsigNamespaceUrl);
+            if (signatureNodes.Count == 0)
+            {
+                Console.WriteLine("Nessuna firma trovata nel file.");
+                return;
+            }
+
+            var signedXml = new SignedXml(doc);
+
+            // Carica il nodo della firma
+            signedXml.LoadXml((XmlElement)signatureNodes[0]);
+
+            // VERIFICA della firma (il passo fondamentale)
+            bool isValid = signedXml.CheckSignature();
+
+            Console.WriteLine($"Firma valida: {isValid}");
+
+            // Estrai il certificato del firmatario
+            if (signedXml.Signature?.KeyInfo != null)
+            {
+                foreach (KeyInfoClause clause in signedXml.Signature.KeyInfo)
+                {
+                    if (clause is KeyInfoX509Data x509Data && x509Data.Certificates.Count > 0)
+                    {
+                        var cert = (X509Certificate2)x509Data.Certificates[0];
+                        Console.WriteLine($"Firmatario: {cert.Subject}");
+                        Console.WriteLine($"Emesso da: {cert.Issuer}");
+                        Console.WriteLine($"Valida dal {cert.NotBefore} al {cert.NotAfter}");
+                        Console.WriteLine($"Thumbprint: {cert.Thumbprint}");
+                    }
+                }
+            }
+        }
+
+
+
+
     }
     /// <summary>
     /// Risultato della verifica dello stato del certificato in un file .p7m

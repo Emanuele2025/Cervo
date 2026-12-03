@@ -63,14 +63,14 @@
             BtnVerificaCertificato = new Button();
             TxtPercorsoFileFirmato = new TextBox();
             BtnTrovaFileP7m = new Button();
-            label2 = new Label();
-            BtnChiudi = new Button();
-            TltDescrizione = new ToolTip(components);
             TbpVerificaCertificatoXML = new TabPage();
             label7 = new Label();
             BtnVerificaCertificatoXML = new Button();
             TxtPercorsoNomeFileXML = new TextBox();
             BtnTrovaFileXMLFirmato = new Button();
+            label2 = new Label();
+            BtnChiudi = new Button();
+            TltDescrizione = new ToolTip(components);
             TbcFunzionalita.SuspendLayout();
             TbpEstraiCertifcato.SuspendLayout();
             TbpVerificaCertificato.SuspendLayout();
@@ -211,7 +211,7 @@
             TbpCertificatiDaPdf.Controls.Add(dtgCertificatiFilePdf);
             TbpCertificatiDaPdf.Location = new Point(4, 24);
             TbpCertificatiDaPdf.Name = "TbpCertificatiDaPdf";
-            TbpCertificatiDaPdf.Size = new Size(792, 356);
+            TbpCertificatiDaPdf.Size = new Size(848, 356);
             TbpCertificatiDaPdf.TabIndex = 6;
             TbpCertificatiDaPdf.Text = "Certificati da file PDF";
             TbpCertificatiDaPdf.UseVisualStyleBackColor = true;
@@ -261,7 +261,7 @@
             dtgCertificatiFilePdf.Dock = DockStyle.Top;
             dtgCertificatiFilePdf.Location = new Point(0, 0);
             dtgCertificatiFilePdf.Name = "dtgCertificatiFilePdf";
-            dtgCertificatiFilePdf.Size = new Size(792, 243);
+            dtgCertificatiFilePdf.Size = new Size(848, 243);
             dtgCertificatiFilePdf.TabIndex = 0;
             // 
             // TbpEstraiFile
@@ -272,7 +272,7 @@
             TbpEstraiFile.Controls.Add(BtnTrovaFilePerEstraiFile);
             TbpEstraiFile.Location = new Point(4, 24);
             TbpEstraiFile.Name = "TbpEstraiFile";
-            TbpEstraiFile.Size = new Size(792, 356);
+            TbpEstraiFile.Size = new Size(848, 356);
             TbpEstraiFile.TabIndex = 3;
             TbpEstraiFile.Text = "Estrai File";
             TbpEstraiFile.UseVisualStyleBackColor = true;
@@ -324,7 +324,7 @@
             TbpVerificaFirma.Controls.Add(BtnTrovaCertificatoFileFirmato);
             TbpVerificaFirma.Location = new Point(4, 24);
             TbpVerificaFirma.Name = "TbpVerificaFirma";
-            TbpVerificaFirma.Size = new Size(792, 356);
+            TbpVerificaFirma.Size = new Size(848, 356);
             TbpVerificaFirma.TabIndex = 2;
             TbpVerificaFirma.Text = "Verifica il primo certificato della firma";
             TbpVerificaFirma.UseVisualStyleBackColor = true;
@@ -377,7 +377,7 @@
             TbpCertificato.Location = new Point(4, 24);
             TbpCertificato.Name = "TbpCertificato";
             TbpCertificato.Padding = new Padding(3);
-            TbpCertificato.Size = new Size(792, 356);
+            TbpCertificato.Size = new Size(848, 356);
             TbpCertificato.TabIndex = 0;
             TbpCertificato.Text = "Certificato";
             TbpCertificato.UseVisualStyleBackColor = true;
@@ -437,33 +437,6 @@
             BtnTrovaFileP7m.UseVisualStyleBackColor = true;
             BtnTrovaFileP7m.Click += BtnTrovaFileP7m_Click;
             // 
-            // label2
-            // 
-            label2.BackColor = Color.Turquoise;
-            label2.Dock = DockStyle.Top;
-            label2.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            label2.ForeColor = SystemColors.ControlLightLight;
-            label2.Location = new Point(0, 0);
-            label2.Name = "label2";
-            label2.Size = new Size(856, 22);
-            label2.TabIndex = 9;
-            label2.Text = "Cervo - Funzionalità per la gestione della firma digitale";
-            label2.TextAlign = ContentAlignment.TopCenter;
-            // 
-            // BtnChiudi
-            // 
-            BtnChiudi.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            BtnChiudi.Image = Properties.Resources.Chiudi_uxwing;
-            BtnChiudi.ImageAlign = ContentAlignment.MiddleLeft;
-            BtnChiudi.Location = new Point(769, 415);
-            BtnChiudi.Name = "BtnChiudi";
-            BtnChiudi.Size = new Size(75, 23);
-            BtnChiudi.TabIndex = 10;
-            BtnChiudi.Text = "Chiudi";
-            BtnChiudi.TextAlign = ContentAlignment.MiddleRight;
-            BtnChiudi.UseVisualStyleBackColor = true;
-            BtnChiudi.Click += BtnChiudi_Click;
-            // 
             // TbpVerificaCertificatoXML
             // 
             TbpVerificaCertificatoXML.Controls.Add(label7);
@@ -495,6 +468,7 @@
             BtnVerificaCertificatoXML.Text = "Verifica Certificato XML";
             TltDescrizione.SetToolTip(BtnVerificaCertificatoXML, "Estrae il primo certificato del file firmato digitale");
             BtnVerificaCertificatoXML.UseVisualStyleBackColor = true;
+            BtnVerificaCertificatoXML.Click += BtnVerificaCertificatoXML_Click;
             // 
             // TxtPercorsoNomeFileXML
             // 
@@ -512,6 +486,34 @@
             BtnTrovaFileXMLFirmato.TabIndex = 15;
             BtnTrovaFileXMLFirmato.Text = "...";
             BtnTrovaFileXMLFirmato.UseVisualStyleBackColor = true;
+            BtnTrovaFileXMLFirmato.Click += BtnTrovaFileXMLFirmato_Click;
+            // 
+            // label2
+            // 
+            label2.BackColor = Color.Turquoise;
+            label2.Dock = DockStyle.Top;
+            label2.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            label2.ForeColor = SystemColors.ControlLightLight;
+            label2.Location = new Point(0, 0);
+            label2.Name = "label2";
+            label2.Size = new Size(856, 22);
+            label2.TabIndex = 9;
+            label2.Text = "Cervo - Funzionalità per la gestione della firma digitale";
+            label2.TextAlign = ContentAlignment.TopCenter;
+            // 
+            // BtnChiudi
+            // 
+            BtnChiudi.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            BtnChiudi.Image = Properties.Resources.Chiudi_uxwing;
+            BtnChiudi.ImageAlign = ContentAlignment.MiddleLeft;
+            BtnChiudi.Location = new Point(769, 415);
+            BtnChiudi.Name = "BtnChiudi";
+            BtnChiudi.Size = new Size(75, 23);
+            BtnChiudi.TabIndex = 10;
+            BtnChiudi.Text = "Chiudi";
+            BtnChiudi.TextAlign = ContentAlignment.MiddleRight;
+            BtnChiudi.UseVisualStyleBackColor = true;
+            BtnChiudi.Click += BtnChiudi_Click;
             // 
             // FrmStrumenti
             // 
