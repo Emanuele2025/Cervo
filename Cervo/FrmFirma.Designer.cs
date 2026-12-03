@@ -43,6 +43,10 @@
             BtnFirmaXML = new Button();
             BtnFirmaXML2 = new Button();
             BtnFirmaSmartCard = new Button();
+            TbcFirme = new TabControl();
+            tbpFirmaP7m = new TabPage();
+            TbpFirmaXML = new TabPage();
+            TbcFirme.SuspendLayout();
             SuspendLayout();
             // 
             // label1
@@ -193,11 +197,42 @@
             BtnFirmaSmartCard.UseVisualStyleBackColor = true;
             BtnFirmaSmartCard.Click += BtnFirmaSmartCard_Click;
             // 
+            // TbcFirme
+            // 
+            TbcFirme.Controls.Add(tbpFirmaP7m);
+            TbcFirme.Controls.Add(TbpFirmaXML);
+            TbcFirme.Location = new Point(400, 76);
+            TbcFirme.Name = "TbcFirme";
+            TbcFirme.SelectedIndex = 0;
+            TbcFirme.Size = new Size(390, 211);
+            TbcFirme.TabIndex = 25;
+            // 
+            // tbpFirmaP7m
+            // 
+            tbpFirmaP7m.Location = new Point(4, 24);
+            tbpFirmaP7m.Name = "tbpFirmaP7m";
+            tbpFirmaP7m.Padding = new Padding(3);
+            tbpFirmaP7m.Size = new Size(382, 183);
+            tbpFirmaP7m.TabIndex = 0;
+            tbpFirmaP7m.Text = "Firma formato p7m";
+            tbpFirmaP7m.UseVisualStyleBackColor = true;
+            // 
+            // TbpFirmaXML
+            // 
+            TbpFirmaXML.Location = new Point(4, 24);
+            TbpFirmaXML.Name = "TbpFirmaXML";
+            TbpFirmaXML.Padding = new Padding(3);
+            TbpFirmaXML.Size = new Size(382, 183);
+            TbpFirmaXML.TabIndex = 1;
+            TbpFirmaXML.Text = "Firma XML";
+            TbpFirmaXML.UseVisualStyleBackColor = true;
+            // 
             // FrmFirma
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(828, 450);
+            Controls.Add(TbcFirme);
             Controls.Add(BtnFirmaSmartCard);
             Controls.Add(BtnFirmaXML2);
             Controls.Add(BtnFirmaXML);
@@ -220,6 +255,7 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "FrmFirma";
             Load += FrmFirma_Load;
+            TbcFirme.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -241,5 +277,8 @@
         private Button BtnFirmaXML;
         private Button BtnFirmaXML2;
         private Button BtnFirmaSmartCard;
+        private TabControl TbcFirme;
+        private TabPage tbpFirmaP7m;
+        private TabPage TbpFirmaXML;
     }
 }

@@ -340,6 +340,58 @@ namespace Cervo
                 
         }
 
+        private void FirmaFileXML(string inputFile, string outputFile, X509Certificate2 cert)
+        {
+            try
+            {
+
+                XmlDocument doc = new XmlDocument();
+                doc.PreserveWhitespace = true;
+                doc.Load(inputFile);
+
+                // Crea l'oggetto SignedXml
+                SignedXml signedXml = new SignedXml(doc);
+                signedXml.SigningKey = cert.GetRSAPrivateKey();
+
+                // Crea una referenza a tutto il documento (firma l'intero file)
+                Reference reference = new Reference();
+                reference.Uri = "";
+                signedXml.AddReference(reference);
+
+                // Calcola la firma
+                signedXml.ComputeSignature();
+
+                // Aggiunge l'elemento XML della firma al documento
+                XmlElement xmlDigitalSignature = signedXml.GetXml();
+                if (doc.DocumentElement != null)
+                {
+                    doc.DocumentElement.AppendChild(doc.ImportNode(xmlDigitalSignature, true));
+
+                    doc.Save(outputFile);
+
+                }
+
+
+            }
+            catch (Exception ex)
+            {
+
+                throw;
+            }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        }
+
+
+
+
         private void BtnFirmaSmartCard_Click(object sender, EventArgs e)
         {
             try
