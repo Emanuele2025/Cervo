@@ -931,7 +931,7 @@ namespace Cervo
             ReadSignature(TxtPercorsoNomeFileXML.Text.Trim());
         }
 
-        public   void ReadSignature(string filePath)
+        public void ReadSignature(string filePath)
         {
             XmlDocument doc = new XmlDocument();
             doc.PreserveWhitespace = true; // importante, altrimenti la verifica fallisce
@@ -958,20 +958,32 @@ namespace Cervo
             // Estrai il certificato del firmatario
             if (signedXml.Signature?.KeyInfo != null)
             {
+                string InformazioniCertificato = "";
                 foreach (KeyInfoClause clause in signedXml.Signature.KeyInfo)
                 {
                     if (clause is KeyInfoX509Data x509Data && x509Data.Certificates.Count > 0)
                     {
-                        var cert = (X509Certificate2)x509Data.Certificates[0];
-                        Console.WriteLine($"Firmatario: {cert.Subject}");
-                        Console.WriteLine($"Emesso da: {cert.Issuer}");
-                        Console.WriteLine($"Valida dal {cert.NotBefore} al {cert.NotAfter}");
-                        Console.WriteLine($"Thumbprint: {cert.Thumbprint}");
+                        if (x509Data.Certificates[0] != null)
+                        {
+                            var cert = (X509Certificate2)x509Data.Certificates[0];
+                            InformazioniCertificato += $"Firmatario: {cert.Subject}";
+                            InformazioniCertificato += $"Emesso da: {cert.Issuer}";
+                            InformazioniCertificato += $"Valida dal {cert.NotBefore} al {cert.NotAfter}";
+                            InformazioniCertificato += $"Thumbprint: {cert.Thumbprint}";
+                        }
                     }
+
+                }
+                if (!string.IsNullOrEmpty(InformazioniCertificato))
+                {
+                    Utility.MessaggioInfo($"Firma valida: {isValid}\n\n{InformazioniCertificato}");
+                }
+                else
+                {
+                    Utility.MessaggioInfo("Firma non valida");
                 }
             }
         }
-
 
 
 
