@@ -928,48 +928,50 @@ namespace Cervo
 
         private void BtnVerificaCertificatoXML_Click(object sender, EventArgs e)
         {
-            ReadSignature(TxtPercorsoNomeFileXML.Text.Trim());
+            // ReadSignature(TxtPercorsoNomeFileXML.Text.Trim());
+            VerificaCertificatoXML();
         }
 
         public void ReadSignature(string filePath)
         {
             XmlDocument doc = new XmlDocument();
-            doc.PreserveWhitespace = true; // importante, altrimenti la verifica fallisce
+            doc.PreserveWhitespace = true; //Per evitare che la verifica fallisce
             doc.Load(filePath);
 
-            // Trova l'elemento <Signature>
-            XmlNodeList signatureNodes = doc.GetElementsByTagName("Signature", SignedXml.XmlDsigNamespaceUrl);
-            if (signatureNodes.Count == 0)
+            //Trova l'elemento <Signature>
+            XmlNodeList nodoFirmato = doc.GetElementsByTagName("Signature", SignedXml.XmlDsigNamespaceUrl);
+            if (nodoFirmato.Count == 0)
             {
-                Console.WriteLine("Nessuna firma trovata nel file.");
+                Utility.MessaggioInfo("Nessuna firma trovata nel file.");
+
                 return;
             }
 
             var signedXml = new SignedXml(doc);
 
-            // Carica il nodo della firma
-            signedXml.LoadXml((XmlElement)signatureNodes[0]);
+            //Carico il nodo della firma
+            signedXml.LoadXml((XmlElement)nodoFirmato[0]);
 
-            // VERIFICA della firma (il passo fondamentale)
+            //Verifica firma
             bool isValid = signedXml.CheckSignature();
 
-            Console.WriteLine($"Firma valida: {isValid}");
 
-            // Estrai il certificato del firmatario
+
+            //Rilevo il certificato del firmatario
             if (signedXml.Signature?.KeyInfo != null)
             {
                 string InformazioniCertificato = "";
                 foreach (KeyInfoClause clause in signedXml.Signature.KeyInfo)
                 {
-                    if (clause is KeyInfoX509Data x509Data && x509Data.Certificates.Count > 0)
+                    if (clause is KeyInfoX509Data x509Data && x509Data?.Certificates?.Count > 0)
                     {
                         if (x509Data.Certificates[0] != null)
                         {
                             var cert = (X509Certificate2)x509Data.Certificates[0];
-                            InformazioniCertificato += $"Firmatario: {cert.Subject}";
-                            InformazioniCertificato += $"Emesso da: {cert.Issuer}";
-                            InformazioniCertificato += $"Valida dal {cert.NotBefore} al {cert.NotAfter}";
-                            InformazioniCertificato += $"Thumbprint: {cert.Thumbprint}";
+                            InformazioniCertificato += $"Firmatario: {cert?.Subject}";
+                            InformazioniCertificato += $"Emesso da: {cert?.Issuer}";
+                            InformazioniCertificato += $"Valida dal {cert?.NotBefore} al {cert?.NotAfter}";
+                            InformazioniCertificato += $"Thumbprint: {cert?.Thumbprint}";
                         }
                     }
 
@@ -985,7 +987,79 @@ namespace Cervo
             }
         }
 
+        private void VerificaCertificatoXML()
+        {
+            try
+            {
+                XmlDocument doc = new XmlDocument();
+                doc.PreserveWhitespace = true; //Per evitare che la verifica fallisce
+                doc.Load(TxtPercorsoNomeFileXML.Text.Trim());
 
+                //Trova l'elemento <Signature>
+                XmlNodeList nodoFirmato = doc.GetElementsByTagName("Signature", SignedXml.XmlDsigNamespaceUrl);
+                if (nodoFirmato.Count == 0)
+                {
+                    Utility.MessaggioInfo("Nessuna firma trovata nel file.");
+
+                    return;
+                }
+                if (nodoFirmato[0] is not XmlElement firmaElement)
+                {
+                    Utility.MessaggioInfo("Nodo Signature non valido.");
+                    return;
+                }
+                var signedXml = new SignedXml(doc);
+
+                //Carico il nodo della firma
+                signedXml.LoadXml(firmaElement);
+
+                //Verifico la firma
+                bool isValid = signedXml.CheckSignature();
+
+
+
+                //Rilevo il certificato del firmatario
+                if (signedXml.Signature?.KeyInfo != null)
+                {
+                    string InformazioniCertificato = "";
+                    foreach (KeyInfoClause clause in signedXml.Signature.KeyInfo)
+                    {
+                        if (clause is KeyInfoX509Data x509Data &&
+                                x509Data.Certificates?.Count > 0 &&
+                                x509Data.Certificates[0] is X509Certificate2 cert)
+                        {
+                            InformazioniCertificato += $"Firmatario: {cert.Subject}\n";
+                            InformazioniCertificato += $"Emesso da: {cert.Issuer}\n";
+                            InformazioniCertificato += $"Valida dal {cert.NotBefore:G} al {cert.NotAfter:G}\n";
+                            InformazioniCertificato += $"Thumbprint: {cert.Thumbprint}\n";
+                        }
+
+                    }
+                    if (!string.IsNullOrEmpty(InformazioniCertificato))
+                    {
+                        Utility.MessaggioInfo($"Firma valida: {isValid}\n\n{InformazioniCertificato}");
+                    }
+                    else
+                    {
+                        Utility.MessaggioInfo("Firma non valida");
+                    }
+                }
+
+
+
+
+
+            }
+            catch (Exception ex)
+            {
+                Utility.MessaggioErrore(Utility.Errore + ex.Message);
+            }
+
+
+
+
+
+        }
 
     }
     /// <summary>
