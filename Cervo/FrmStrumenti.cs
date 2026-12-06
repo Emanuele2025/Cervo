@@ -928,7 +928,12 @@ namespace Cervo
 
         private void BtnVerificaCertificatoXML_Click(object sender, EventArgs e)
         {
-            // ReadSignature(TxtPercorsoNomeFileXML.Text.Trim());
+           // ReadSignature(TxtPercorsoNomeFileXML.Text.Trim());
+            if (TxtPercorsoNomeFileXML.Text.Trim() == "")
+            {
+                Utility.MessaggioInfo("Selezionare un file XML.");
+                return;
+            }
             VerificaCertificatoXML();
         }
 
@@ -1044,9 +1049,6 @@ namespace Cervo
                         Utility.MessaggioInfo("Firma non valida");
                     }
                 }
-
-
-
 
 
             }
