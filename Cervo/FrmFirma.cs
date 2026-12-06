@@ -375,7 +375,7 @@ namespace Cervo
             }
             catch (Exception ex)
             {
-
+                Utility.MessaggioErrore(Utility.MessaggioErrore + ex.Message);
                 throw;
             }
         

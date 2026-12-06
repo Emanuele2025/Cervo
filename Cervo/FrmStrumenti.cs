@@ -935,6 +935,7 @@ namespace Cervo
                 return;
             }
             VerificaCertificatoXML();
+           
         }
 
         public void ReadSignature(string filePath)
@@ -1058,10 +1059,10 @@ namespace Cervo
             }
 
 
-
-
-
         }
+   
+
+
 
     }
     /// <summary>
