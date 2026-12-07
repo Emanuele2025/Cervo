@@ -934,6 +934,8 @@ namespace Cervo
                 Utility.MessaggioInfo("Selezionare un file XML.");
                 return;
             }
+            
+
             VerificaCertificatoXML();
            
         }
@@ -1060,11 +1062,12 @@ namespace Cervo
 
 
         }
-   
 
-
+       
 
     }
+
+
     /// <summary>
     /// Risultato della verifica dello stato del certificato in un file .p7m
     /// </summary>

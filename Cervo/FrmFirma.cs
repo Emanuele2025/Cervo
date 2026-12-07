@@ -283,7 +283,7 @@ namespace Cervo
                 document.Save(outputFilePath);
 
             }
-                
+
 
             Console.WriteLine("XML signed and saved at: " + outputFilePath);
         }
@@ -292,7 +292,7 @@ namespace Cervo
         {
             try
             {
-                if (TxtPercorsoNomeFileXML.Text.Trim() =="")
+                if (TxtPercorsoNomeFileXML.Text.Trim() == "")
                 {
                     Utility.MessaggioInfo("Selezionare un file XML");
                     return;
@@ -337,7 +337,7 @@ namespace Cervo
                 doc.Save(outputFile);
 
             }
-                
+
         }
 
         private void FirmaFileXML(string inputFile, string outputFile, X509Certificate2 cert)
@@ -378,15 +378,15 @@ namespace Cervo
                 Utility.MessaggioErrore(Utility.MessaggioErrore + ex.Message);
                 throw;
             }
-        
-        
-        
-        
-        
-        
-        
-        
-        
+
+
+
+
+
+
+
+
+
         }
 
 
@@ -404,7 +404,7 @@ namespace Cervo
                     return;
                 }
 
-                 
+
 
                 // Info certificato
                 string nome = cert.GetNameInfo(X509NameType.SimpleName, false);
@@ -472,9 +472,20 @@ namespace Cervo
             return lista;
         }
 
+        private void BtnFirmaXML2_Click_1(object sender, EventArgs e)
+        {
 
+        }
 
+        private void BtnFirmaXML_Click_1(object sender, EventArgs e)
+        {
 
+        }
+
+        private void BtnFirma_Click_1(object sender, EventArgs e)
+        {
+
+        }
     }
 
 
