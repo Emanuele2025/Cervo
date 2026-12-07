@@ -33,14 +33,14 @@
             BtnFirmaSmartCard = new Button();
             TbcFirme = new TabControl();
             tbpFirmaP7m = new TabPage();
-            TbpFirmaXML = new TabPage();
-            CmbCertificati = new ComboBox();
-            label1 = new Label();
+            BtnFirmaClassiNet = new Button();
+            BtnFirma = new Button();
             label3 = new Label();
             TxtPercorsoNomeFile = new TextBox();
             BtnTrovaFileDaFirmare = new Button();
-            BtnFirmaClassiNet = new Button();
-            BtnFirma = new Button();
+            CmbCertificati = new ComboBox();
+            label1 = new Label();
+            TbpFirmaXML = new TabPage();
             BtnFirmaXML2 = new Button();
             BtnFirmaXML = new Button();
             label4 = new Label();
@@ -116,37 +116,24 @@
             tbpFirmaP7m.Text = "Firma formato p7m";
             tbpFirmaP7m.UseVisualStyleBackColor = true;
             // 
-            // TbpFirmaXML
+            // BtnFirmaClassiNet
             // 
-            TbpFirmaXML.Controls.Add(BtnFirmaXML2);
-            TbpFirmaXML.Controls.Add(BtnFirmaXML);
-            TbpFirmaXML.Controls.Add(label4);
-            TbpFirmaXML.Controls.Add(TxtPercorsoNomeFileXML);
-            TbpFirmaXML.Controls.Add(BtnTrovaFileXML);
-            TbpFirmaXML.Location = new Point(4, 24);
-            TbpFirmaXML.Name = "TbpFirmaXML";
-            TbpFirmaXML.Padding = new Padding(3);
-            TbpFirmaXML.Size = new Size(793, 234);
-            TbpFirmaXML.TabIndex = 1;
-            TbpFirmaXML.Text = "Firma XML";
-            TbpFirmaXML.UseVisualStyleBackColor = true;
+            BtnFirmaClassiNet.Location = new Point(123, 108);
+            BtnFirmaClassiNet.Name = "BtnFirmaClassiNet";
+            BtnFirmaClassiNet.Size = new Size(75, 23);
+            BtnFirmaClassiNet.TabIndex = 23;
+            BtnFirmaClassiNet.Text = "Firma";
+            BtnFirmaClassiNet.UseVisualStyleBackColor = true;
             // 
-            // CmbCertificati
+            // BtnFirma
             // 
-            CmbCertificati.FormattingEnabled = true;
-            CmbCertificati.Location = new Point(6, 20);
-            CmbCertificati.Name = "CmbCertificati";
-            CmbCertificati.Size = new Size(370, 23);
-            CmbCertificati.TabIndex = 3;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new Point(6, 2);
-            label1.Name = "label1";
-            label1.Size = new Size(61, 15);
-            label1.TabIndex = 2;
-            label1.Text = "Certificati:";
+            BtnFirma.Location = new Point(16, 108);
+            BtnFirma.Name = "BtnFirma";
+            BtnFirma.Size = new Size(75, 23);
+            BtnFirma.TabIndex = 22;
+            BtnFirma.Text = "Firma";
+            BtnFirma.UseVisualStyleBackColor = true;
+            BtnFirma.Click += BtnFirma_Click_1;
             // 
             // label3
             // 
@@ -173,25 +160,39 @@
             BtnTrovaFileDaFirmare.TabIndex = 19;
             BtnTrovaFileDaFirmare.Text = "...";
             BtnTrovaFileDaFirmare.UseVisualStyleBackColor = true;
+            BtnTrovaFileDaFirmare.Click += BtnTrovaFileDaFirmare_Click;
             // 
-            // BtnFirmaClassiNet
+            // CmbCertificati
             // 
-            BtnFirmaClassiNet.Location = new Point(123, 108);
-            BtnFirmaClassiNet.Name = "BtnFirmaClassiNet";
-            BtnFirmaClassiNet.Size = new Size(75, 23);
-            BtnFirmaClassiNet.TabIndex = 23;
-            BtnFirmaClassiNet.Text = "Firma";
-            BtnFirmaClassiNet.UseVisualStyleBackColor = true;
+            CmbCertificati.FormattingEnabled = true;
+            CmbCertificati.Location = new Point(6, 20);
+            CmbCertificati.Name = "CmbCertificati";
+            CmbCertificati.Size = new Size(370, 23);
+            CmbCertificati.TabIndex = 3;
             // 
-            // BtnFirma
+            // label1
             // 
-            BtnFirma.Location = new Point(16, 108);
-            BtnFirma.Name = "BtnFirma";
-            BtnFirma.Size = new Size(75, 23);
-            BtnFirma.TabIndex = 22;
-            BtnFirma.Text = "Firma";
-            BtnFirma.UseVisualStyleBackColor = true;
-            BtnFirma.Click += BtnFirma_Click_1;
+            label1.AutoSize = true;
+            label1.Location = new Point(6, 2);
+            label1.Name = "label1";
+            label1.Size = new Size(61, 15);
+            label1.TabIndex = 2;
+            label1.Text = "Certificati:";
+            // 
+            // TbpFirmaXML
+            // 
+            TbpFirmaXML.Controls.Add(BtnFirmaXML2);
+            TbpFirmaXML.Controls.Add(BtnFirmaXML);
+            TbpFirmaXML.Controls.Add(label4);
+            TbpFirmaXML.Controls.Add(TxtPercorsoNomeFileXML);
+            TbpFirmaXML.Controls.Add(BtnTrovaFileXML);
+            TbpFirmaXML.Location = new Point(4, 24);
+            TbpFirmaXML.Name = "TbpFirmaXML";
+            TbpFirmaXML.Padding = new Padding(3);
+            TbpFirmaXML.Size = new Size(793, 234);
+            TbpFirmaXML.TabIndex = 1;
+            TbpFirmaXML.Text = "Firma XML";
+            TbpFirmaXML.UseVisualStyleBackColor = true;
             // 
             // BtnFirmaXML2
             // 

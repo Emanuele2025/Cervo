@@ -166,7 +166,7 @@ namespace Cervo
         {
             using (OpenFileDialog openFileDialog = new OpenFileDialog())
             {
-                openFileDialog.Title = "Seleziona un file P7M";
+                openFileDialog.Title = "Seleziona un file da firmare";
                 openFileDialog.Filter = "Tutti i file (*.*)|*.*";
 
                 if (openFileDialog.ShowDialog() == DialogResult.OK)
