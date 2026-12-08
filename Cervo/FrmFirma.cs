@@ -26,6 +26,7 @@ namespace Cervo
 
             this.Text = Utility.TitoloFinestra;
             LoadCertificates(CmbCertificati);
+            LoadCertificates(CmbCertificatiFirmaXML);
         }
 
 
@@ -161,6 +162,9 @@ namespace Cervo
                 Utility.MessaggioErrore(Utility.Errore + ex.Message);
             }
         }
+
+
+        //OK
 
         private void BtnTrovaFileDaFirmare_Click(object sender, EventArgs e)
         {

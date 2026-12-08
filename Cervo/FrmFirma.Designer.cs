@@ -46,6 +46,8 @@
             label4 = new Label();
             TxtPercorsoNomeFileXML = new TextBox();
             BtnTrovaFileXML = new Button();
+            CmbCertificatiFirmaXML = new ComboBox();
+            label5 = new Label();
             TbcFirme.SuspendLayout();
             tbpFirmaP7m.SuspendLayout();
             TbpFirmaXML.SuspendLayout();
@@ -181,6 +183,8 @@
             // 
             // TbpFirmaXML
             // 
+            TbpFirmaXML.Controls.Add(CmbCertificatiFirmaXML);
+            TbpFirmaXML.Controls.Add(label5);
             TbpFirmaXML.Controls.Add(BtnFirmaXML2);
             TbpFirmaXML.Controls.Add(BtnFirmaXML);
             TbpFirmaXML.Controls.Add(label4);
@@ -196,7 +200,7 @@
             // 
             // BtnFirmaXML2
             // 
-            BtnFirmaXML2.Location = new Point(130, 64);
+            BtnFirmaXML2.Location = new Point(125, 110);
             BtnFirmaXML2.Name = "BtnFirmaXML2";
             BtnFirmaXML2.Size = new Size(85, 23);
             BtnFirmaXML2.TabIndex = 28;
@@ -206,7 +210,7 @@
             // 
             // BtnFirmaXML
             // 
-            BtnFirmaXML.Location = new Point(16, 64);
+            BtnFirmaXML.Location = new Point(11, 110);
             BtnFirmaXML.Name = "BtnFirmaXML";
             BtnFirmaXML.Size = new Size(99, 23);
             BtnFirmaXML.TabIndex = 27;
@@ -217,7 +221,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(16, 17);
+            label4.Location = new Point(11, 63);
             label4.Name = "label4";
             label4.Size = new Size(199, 15);
             label4.TabIndex = 26;
@@ -225,7 +229,7 @@
             // 
             // TxtPercorsoNomeFileXML
             // 
-            TxtPercorsoNomeFileXML.Location = new Point(16, 35);
+            TxtPercorsoNomeFileXML.Location = new Point(11, 81);
             TxtPercorsoNomeFileXML.Name = "TxtPercorsoNomeFileXML";
             TxtPercorsoNomeFileXML.ReadOnly = true;
             TxtPercorsoNomeFileXML.Size = new Size(311, 23);
@@ -233,12 +237,30 @@
             // 
             // BtnTrovaFileXML
             // 
-            BtnTrovaFileXML.Location = new Point(333, 35);
+            BtnTrovaFileXML.Location = new Point(328, 81);
             BtnTrovaFileXML.Name = "BtnTrovaFileXML";
             BtnTrovaFileXML.Size = new Size(31, 23);
             BtnTrovaFileXML.TabIndex = 24;
             BtnTrovaFileXML.Text = "...";
             BtnTrovaFileXML.UseVisualStyleBackColor = true;
+            BtnTrovaFileXML.Click += BtnTrovaFileXML_Click;
+            // 
+            // CmbCertificatiFirmaXML
+            // 
+            CmbCertificatiFirmaXML.FormattingEnabled = true;
+            CmbCertificatiFirmaXML.Location = new Point(8, 21);
+            CmbCertificatiFirmaXML.Name = "CmbCertificatiFirmaXML";
+            CmbCertificatiFirmaXML.Size = new Size(370, 23);
+            CmbCertificatiFirmaXML.TabIndex = 30;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(8, 3);
+            label5.Name = "label5";
+            label5.Size = new Size(61, 15);
+            label5.TabIndex = 29;
+            label5.Text = "Certificati:";
             // 
             // FrmFirma
             // 
@@ -283,5 +305,7 @@
         private Label label4;
         private TextBox TxtPercorsoNomeFileXML;
         private Button BtnTrovaFileXML;
+        private ComboBox CmbCertificatiFirmaXML;
+        private Label label5;
     }
 }
