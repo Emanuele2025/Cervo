@@ -26,7 +26,7 @@ namespace Cervo
 
             this.Text = Utility.TitoloFinestra;
             LoadCertificates(CmbCertificati);
-            LoadCertificates(CmbCertificatiFirmaXML);
+          LoadCertificates(CmbCertificatiFirmaXML);
         }
 
 
@@ -179,7 +179,7 @@ namespace Cervo
                 }
             }
         }
-
+        //OK
         private void BtnTrovaFileXML_Click(object sender, EventArgs e)
         {
             try
@@ -227,7 +227,7 @@ namespace Cervo
                 string nomeFileXMlFirmato = Path.GetFileNameWithoutExtension(TxtPercorsoNomeFileXML.Text.Trim());
                 nomeFileXMlFirmato += "_Firmato.xml";
                 nomeFileXMlFirmato = Path.Combine(Path.GetDirectoryName(TxtPercorsoNomeFileXML.Text.Trim()), nomeFileXMlFirmato);
-                var cert = ((CertificateItem)CmbCertificati.SelectedItem).Certificate;
+                var cert = ((CertificateItem)CmbCertificatiFirmaXML.SelectedItem).Certificate;
                 SignXmlFile(TxtPercorsoNomeFileXML.Text.Trim(), nomeFileXMlFirmato, cert);
 
 
@@ -303,9 +303,9 @@ namespace Cervo
                 }
 
                 string nomeFileXMlFirmato = Path.GetFileNameWithoutExtension(TxtPercorsoNomeFileXML.Text.Trim());
-                nomeFileXMlFirmato += "_Firmato.xml";
+                nomeFileXMlFirmato += "_Firmato2.xml";
                 nomeFileXMlFirmato = Path.Combine(Path.GetDirectoryName(TxtPercorsoNomeFileXML.Text.Trim()), nomeFileXMlFirmato);
-                var cert = ((CertificateItem)CmbCertificati.SelectedItem).Certificate;
+                var cert = ((CertificateItem)CmbCertificatiFirmaXML.SelectedItem).Certificate;
                 SignXmlFile2(TxtPercorsoNomeFileXML.Text.Trim(), nomeFileXMlFirmato, cert);
             }
             catch (Exception ex)
@@ -379,7 +379,7 @@ namespace Cervo
             }
             catch (Exception ex)
             {
-                Utility.MessaggioErrore(Utility.MessaggioErrore + ex.Message);
+                Utility.MessaggioErrore(Utility.Errore + ex.Message);
                 throw;
             }
 
@@ -474,21 +474,6 @@ namespace Cervo
             }
             store.Close();
             return lista;
-        }
-
-        private void BtnFirmaXML2_Click_1(object sender, EventArgs e)
-        {
-
-        }
-
-        private void BtnFirmaXML_Click_1(object sender, EventArgs e)
-        {
-
-        }
-
-        private void BtnFirma_Click_1(object sender, EventArgs e)
-        {
-
         }
     }
 

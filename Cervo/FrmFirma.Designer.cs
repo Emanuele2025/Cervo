@@ -41,13 +41,13 @@
             CmbCertificati = new ComboBox();
             label1 = new Label();
             TbpFirmaXML = new TabPage();
+            CmbCertificatiFirmaXML = new ComboBox();
+            label5 = new Label();
             BtnFirmaXML2 = new Button();
             BtnFirmaXML = new Button();
             label4 = new Label();
             TxtPercorsoNomeFileXML = new TextBox();
             BtnTrovaFileXML = new Button();
-            CmbCertificatiFirmaXML = new ComboBox();
-            label5 = new Label();
             TbcFirme.SuspendLayout();
             tbpFirmaP7m.SuspendLayout();
             TbpFirmaXML.SuspendLayout();
@@ -120,27 +120,28 @@
             // 
             // BtnFirmaClassiNet
             // 
-            BtnFirmaClassiNet.Location = new Point(123, 108);
+            BtnFirmaClassiNet.Location = new Point(124, 98);
             BtnFirmaClassiNet.Name = "BtnFirmaClassiNet";
             BtnFirmaClassiNet.Size = new Size(75, 23);
             BtnFirmaClassiNet.TabIndex = 23;
             BtnFirmaClassiNet.Text = "Firma";
             BtnFirmaClassiNet.UseVisualStyleBackColor = true;
+            BtnFirmaClassiNet.Click += BtnFirmaClassiNet_Click;
             // 
             // BtnFirma
             // 
-            BtnFirma.Location = new Point(16, 108);
+            BtnFirma.Location = new Point(8, 98);
             BtnFirma.Name = "BtnFirma";
             BtnFirma.Size = new Size(75, 23);
             BtnFirma.TabIndex = 22;
             BtnFirma.Text = "Firma";
             BtnFirma.UseVisualStyleBackColor = true;
-            BtnFirma.Click += BtnFirma_Click_1;
+            BtnFirma.Click += BtnFirma_Click;
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(16, 50);
+            label3.Location = new Point(6, 51);
             label3.Name = "label3";
             label3.Size = new Size(172, 15);
             label3.TabIndex = 21;
@@ -148,7 +149,7 @@
             // 
             // TxtPercorsoNomeFile
             // 
-            TxtPercorsoNomeFile.Location = new Point(16, 68);
+            TxtPercorsoNomeFile.Location = new Point(6, 69);
             TxtPercorsoNomeFile.Name = "TxtPercorsoNomeFile";
             TxtPercorsoNomeFile.ReadOnly = true;
             TxtPercorsoNomeFile.Size = new Size(311, 23);
@@ -156,7 +157,7 @@
             // 
             // BtnTrovaFileDaFirmare
             // 
-            BtnTrovaFileDaFirmare.Location = new Point(333, 68);
+            BtnTrovaFileDaFirmare.Location = new Point(323, 69);
             BtnTrovaFileDaFirmare.Name = "BtnTrovaFileDaFirmare";
             BtnTrovaFileDaFirmare.Size = new Size(31, 23);
             BtnTrovaFileDaFirmare.TabIndex = 19;
@@ -198,53 +199,6 @@
             TbpFirmaXML.Text = "Firma XML";
             TbpFirmaXML.UseVisualStyleBackColor = true;
             // 
-            // BtnFirmaXML2
-            // 
-            BtnFirmaXML2.Location = new Point(125, 110);
-            BtnFirmaXML2.Name = "BtnFirmaXML2";
-            BtnFirmaXML2.Size = new Size(85, 23);
-            BtnFirmaXML2.TabIndex = 28;
-            BtnFirmaXML2.Text = "Firma XML 2";
-            BtnFirmaXML2.UseVisualStyleBackColor = true;
-            BtnFirmaXML2.Click += BtnFirmaXML2_Click_1;
-            // 
-            // BtnFirmaXML
-            // 
-            BtnFirmaXML.Location = new Point(11, 110);
-            BtnFirmaXML.Name = "BtnFirmaXML";
-            BtnFirmaXML.Size = new Size(99, 23);
-            BtnFirmaXML.TabIndex = 27;
-            BtnFirmaXML.Text = "Firma XML";
-            BtnFirmaXML.UseVisualStyleBackColor = true;
-            BtnFirmaXML.Click += BtnFirmaXML_Click_1;
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Location = new Point(11, 63);
-            label4.Name = "label4";
-            label4.Size = new Size(199, 15);
-            label4.TabIndex = 26;
-            label4.Text = "Percorso e nome file da firmare XML";
-            // 
-            // TxtPercorsoNomeFileXML
-            // 
-            TxtPercorsoNomeFileXML.Location = new Point(11, 81);
-            TxtPercorsoNomeFileXML.Name = "TxtPercorsoNomeFileXML";
-            TxtPercorsoNomeFileXML.ReadOnly = true;
-            TxtPercorsoNomeFileXML.Size = new Size(311, 23);
-            TxtPercorsoNomeFileXML.TabIndex = 25;
-            // 
-            // BtnTrovaFileXML
-            // 
-            BtnTrovaFileXML.Location = new Point(328, 81);
-            BtnTrovaFileXML.Name = "BtnTrovaFileXML";
-            BtnTrovaFileXML.Size = new Size(31, 23);
-            BtnTrovaFileXML.TabIndex = 24;
-            BtnTrovaFileXML.Text = "...";
-            BtnTrovaFileXML.UseVisualStyleBackColor = true;
-            BtnTrovaFileXML.Click += BtnTrovaFileXML_Click;
-            // 
             // CmbCertificatiFirmaXML
             // 
             CmbCertificatiFirmaXML.FormattingEnabled = true;
@@ -261,6 +215,53 @@
             label5.Size = new Size(61, 15);
             label5.TabIndex = 29;
             label5.Text = "Certificati:";
+            // 
+            // BtnFirmaXML2
+            // 
+            BtnFirmaXML2.Location = new Point(125, 110);
+            BtnFirmaXML2.Name = "BtnFirmaXML2";
+            BtnFirmaXML2.Size = new Size(85, 23);
+            BtnFirmaXML2.TabIndex = 28;
+            BtnFirmaXML2.Text = "Firma XML 2";
+            BtnFirmaXML2.UseVisualStyleBackColor = true;
+            BtnFirmaXML2.Click += BtnFirmaXML2_Click;
+            // 
+            // BtnFirmaXML
+            // 
+            BtnFirmaXML.Location = new Point(11, 110);
+            BtnFirmaXML.Name = "BtnFirmaXML";
+            BtnFirmaXML.Size = new Size(99, 23);
+            BtnFirmaXML.TabIndex = 27;
+            BtnFirmaXML.Text = "Firma XML";
+            BtnFirmaXML.UseVisualStyleBackColor = true;
+            BtnFirmaXML.Click += BtnFirmaXML_Click;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(6, 52);
+            label4.Name = "label4";
+            label4.Size = new Size(199, 15);
+            label4.TabIndex = 26;
+            label4.Text = "Percorso e nome file da firmare XML";
+            // 
+            // TxtPercorsoNomeFileXML
+            // 
+            TxtPercorsoNomeFileXML.Location = new Point(6, 70);
+            TxtPercorsoNomeFileXML.Name = "TxtPercorsoNomeFileXML";
+            TxtPercorsoNomeFileXML.ReadOnly = true;
+            TxtPercorsoNomeFileXML.Size = new Size(311, 23);
+            TxtPercorsoNomeFileXML.TabIndex = 25;
+            // 
+            // BtnTrovaFileXML
+            // 
+            BtnTrovaFileXML.Location = new Point(323, 70);
+            BtnTrovaFileXML.Name = "BtnTrovaFileXML";
+            BtnTrovaFileXML.Size = new Size(31, 23);
+            BtnTrovaFileXML.TabIndex = 24;
+            BtnTrovaFileXML.Text = "...";
+            BtnTrovaFileXML.UseVisualStyleBackColor = true;
+            BtnTrovaFileXML.Click += BtnTrovaFileXML_Click;
             // 
             // FrmFirma
             // 
