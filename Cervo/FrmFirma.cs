@@ -123,7 +123,7 @@ namespace Cervo
         {
             this.Close();
         }
-
+        //OK
         private void BtnFirmaClassiNet_Click(object sender, EventArgs e)
         {
             try
@@ -200,7 +200,7 @@ namespace Cervo
                 Utility.MessaggioErrore(Utility.Errore + ex.Message);
             }
         }
-
+        //OK
         private void BtnFirmaXML_Click(object sender, EventArgs e)
         {
             try
@@ -291,7 +291,7 @@ namespace Cervo
 
             Console.WriteLine("XML signed and saved at: " + outputFilePath);
         }
-
+        //OK
         private void BtnFirmaXML2_Click(object sender, EventArgs e)
         {
             try
