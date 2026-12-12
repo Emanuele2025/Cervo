@@ -663,7 +663,7 @@ namespace Cervo
 
             }
 
-            X509Certificate2 certificate = new X509Certificate2(TxtPercorsoFileP7mVerifica.Text.Trim());
+            X509Certificate2 certificate = X509CertificateLoader.LoadCertificateFromFile(TxtPercorsoFileP7mVerifica.Text.Trim());
 
             //Eseguo la funzione per la verifica del certificato
             VerificatoStatoCertificato(certificate);
@@ -928,7 +928,7 @@ namespace Cervo
 
         private void BtnVerificaCertificatoXML_Click(object sender, EventArgs e)
         {
-           // ReadSignature(TxtPercorsoNomeFileXML.Text.Trim());
+           
             if (TxtPercorsoNomeFileXML.Text.Trim() == "")
             {
                 Utility.MessaggioInfo("Selezionare un file XML.");
@@ -942,57 +942,57 @@ namespace Cervo
 
         public void ReadSignature(string filePath)
         {
-            XmlDocument doc = new XmlDocument();
-            doc.PreserveWhitespace = true; //Per evitare che la verifica fallisce
-            doc.Load(filePath);
+           // XmlDocument doc = new XmlDocument();
+           // doc.PreserveWhitespace = true; //Per evitare che la verifica fallisce
+           //doc.Load(filePath);
 
             //Trova l'elemento <Signature>
-            XmlNodeList nodoFirmato = doc.GetElementsByTagName("Signature", SignedXml.XmlDsigNamespaceUrl);
-            if (nodoFirmato.Count == 0)
-            {
-                Utility.MessaggioInfo("Nessuna firma trovata nel file.");
+       //     XmlNodeList nodoFirmato = doc.GetElementsByTagName("Signature", SignedXml.XmlDsigNamespaceUrl);
+            //if (nodoFirmato.Count == 0)
+            //{
+            //    Utility.MessaggioInfo("Nessuna firma trovata nel file.");
 
-                return;
-            }
+            //    return;
+            //}
 
-            var signedXml = new SignedXml(doc);
+       //     var signedXml = new SignedXml(doc);
 
             //Carico il nodo della firma
-            signedXml.LoadXml((XmlElement)nodoFirmato[0]);
+        //    signedXml.LoadXml((XmlElement)nodoFirmato[0]);
 
             //Verifica firma
-            bool isValid = signedXml.CheckSignature();
+         //   bool isValid = signedXml.CheckSignature();
 
 
 
             //Rilevo il certificato del firmatario
-            if (signedXml.Signature?.KeyInfo != null)
-            {
-                string InformazioniCertificato = "";
-                foreach (KeyInfoClause clause in signedXml.Signature.KeyInfo)
-                {
-                    if (clause is KeyInfoX509Data x509Data && x509Data?.Certificates?.Count > 0)
-                    {
-                        if (x509Data.Certificates[0] != null)
-                        {
-                            var cert = (X509Certificate2)x509Data.Certificates[0];
-                            InformazioniCertificato += $"Firmatario: {cert?.Subject}";
-                            InformazioniCertificato += $"Emesso da: {cert?.Issuer}";
-                            InformazioniCertificato += $"Valida dal {cert?.NotBefore} al {cert?.NotAfter}";
-                            InformazioniCertificato += $"Thumbprint: {cert?.Thumbprint}";
-                        }
-                    }
+            //if (signedXml.Signature?.KeyInfo != null)
+            //{
+            //    string InformazioniCertificato = "";
+            //    foreach (KeyInfoClause clause in signedXml.Signature.KeyInfo)
+            //    {
+            //        if (clause is KeyInfoX509Data x509Data && x509Data?.Certificates?.Count > 0)
+            //        {
+            //            if (x509Data.Certificates[0] != null)
+            //            {
+            //                var cert = (X509Certificate2)x509Data.Certificates[0];
+            //                InformazioniCertificato += $"Firmatario: {cert?.Subject}";
+            //                InformazioniCertificato += $"Emesso da: {cert?.Issuer}";
+            //                InformazioniCertificato += $"Valida dal {cert?.NotBefore} al {cert?.NotAfter}";
+            //                InformazioniCertificato += $"Thumbprint: {cert?.Thumbprint}";
+            //            }
+            //        }
 
-                }
-                if (!string.IsNullOrEmpty(InformazioniCertificato))
-                {
-                    Utility.MessaggioInfo($"Firma valida: {isValid}\n\n{InformazioniCertificato}");
-                }
-                else
-                {
-                    Utility.MessaggioInfo("Firma non valida");
-                }
-            }
+            //    }
+            //    if (!string.IsNullOrEmpty(InformazioniCertificato))
+            //    {
+            //        Utility.MessaggioInfo($"Firma valida: {isValid}\n\n{InformazioniCertificato}");
+            //    }
+            //    else
+            //    {
+            //        Utility.MessaggioInfo("Firma non valida");
+            //    }
+            //}
         }
 
         private void VerificaCertificatoXML()
