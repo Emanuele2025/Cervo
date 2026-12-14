@@ -940,60 +940,7 @@ namespace Cervo
            
         }
 
-        public void ReadSignature(string filePath)
-        {
-           // XmlDocument doc = new XmlDocument();
-           // doc.PreserveWhitespace = true; //Per evitare che la verifica fallisce
-           //doc.Load(filePath);
-
-            //Trova l'elemento <Signature>
-       //     XmlNodeList nodoFirmato = doc.GetElementsByTagName("Signature", SignedXml.XmlDsigNamespaceUrl);
-            //if (nodoFirmato.Count == 0)
-            //{
-            //    Utility.MessaggioInfo("Nessuna firma trovata nel file.");
-
-            //    return;
-            //}
-
-       //     var signedXml = new SignedXml(doc);
-
-            //Carico il nodo della firma
-        //    signedXml.LoadXml((XmlElement)nodoFirmato[0]);
-
-            //Verifica firma
-         //   bool isValid = signedXml.CheckSignature();
-
-
-
-            //Rilevo il certificato del firmatario
-            //if (signedXml.Signature?.KeyInfo != null)
-            //{
-            //    string InformazioniCertificato = "";
-            //    foreach (KeyInfoClause clause in signedXml.Signature.KeyInfo)
-            //    {
-            //        if (clause is KeyInfoX509Data x509Data && x509Data?.Certificates?.Count > 0)
-            //        {
-            //            if (x509Data.Certificates[0] != null)
-            //            {
-            //                var cert = (X509Certificate2)x509Data.Certificates[0];
-            //                InformazioniCertificato += $"Firmatario: {cert?.Subject}";
-            //                InformazioniCertificato += $"Emesso da: {cert?.Issuer}";
-            //                InformazioniCertificato += $"Valida dal {cert?.NotBefore} al {cert?.NotAfter}";
-            //                InformazioniCertificato += $"Thumbprint: {cert?.Thumbprint}";
-            //            }
-            //        }
-
-            //    }
-            //    if (!string.IsNullOrEmpty(InformazioniCertificato))
-            //    {
-            //        Utility.MessaggioInfo($"Firma valida: {isValid}\n\n{InformazioniCertificato}");
-            //    }
-            //    else
-            //    {
-            //        Utility.MessaggioInfo("Firma non valida");
-            //    }
-            //}
-        }
+       
 
         private void VerificaCertificatoXML()
         {
