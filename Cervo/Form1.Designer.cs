@@ -95,6 +95,7 @@
             // 
             // MniStrumenti
             // 
+            MniStrumenti.Image = Properties.Resources.strumenti;
             MniStrumenti.Name = "MniStrumenti";
             MniStrumenti.Size = new Size(180, 22);
             MniStrumenti.Text = "Strumenti...";
